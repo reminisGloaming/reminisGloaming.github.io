@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanks — Full-Stack, DevOps &amp; Product Engineer</title>
+  <meta name="description" content="Stack-agnostic Full-Stack & DevOps engineer. I fix, deploy, and scale web apps, AI-built MVPs, and self-hosted automation workflows. Async-friendly." />
+  <meta property="og:title" content="Shanks — Full-Stack, DevOps & Product Engineer" />
+  <meta property="og:description" content="Fix, deploy & scale your web app — any stack. Async-friendly, fixed-scope engineering for founders and small teams." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #11141b;
+      --surface-hover: #161b24;
+      --border: #212633;
+      --border-strong: #2f3748;
+      --text: #f3f5f9;
+      --muted: #9aa3b2;
+      --subtle: #6e7787;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --radius: 14px;
+      --max-w: 980px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(56, 189, 248, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 12, 16, 0.78);
+      border-bottom: 1px solid rgba(33, 38, 51, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #090b10;
+    }
+
+    .btn-primary:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #465269;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 56px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.4vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 750;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-item {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-featured {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, var(--surface) 45%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(33, 38, 51, 0.9);
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* Process */
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    /* Builder Banner */
+    .split-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .split-box h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .split-box p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 580px;
+    }
+
+    /* CTA Footer */
+    .cta-box {
+      margin: 28px 0 48px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(17, 20, 27, 0.95) 55%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 { margin-bottom: 10px; }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 56px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services" class="hide-sm">Services</a>
+        <a href="#process" class="hide-sm">Process</a>
+        <a href="https://github.com/reminisGloaming" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/Shanks51300836" target="_blank" rel="noopener" class="btn btn-primary btn-sm">DM on X</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available for fixed-scope sprints &amp; async engineering
+      </div>
+      <h1>
+        <span class="gradient-text">Fix, deploy &amp; scale your web app — any stack.</span>
+      </h1>
+      <p class="hero-sub">
+        I'm <strong>Shanks</strong> — a stack-agnostic Full-Stack, DevOps &amp; Product engineer.
+        Built an MVP with Cursor, Lovable, or Bolt and stuck on the last 10%? I turn fragile prototypes and manual workflows into clean, reliable production systems.
+      </p>
+      <div class="hero-actions">
+        <a href="https://x.com/Shanks51300836" target="_blank" rel="noopener" class="btn btn-primary">
+          Message me on X (@Shanks51300836)
+        </a>
+        <a href="https://github.com/reminisGloaming" target="_blank" rel="noopener" class="btn btn-secondary">
+          View GitHub Profile
+        </a>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>Stack-Agnostic</strong>
+          Frontend, backend, DB &amp; infra — any language.
+        </div>
+        <div class="trust-item">
+          <strong>Async Text-First</strong>
+          Clear written updates on X or Discord. No meetings.
+        </div>
+        <div class="trust-item">
+          <strong>Fixed Scope</strong>
+          Upfront price and deliverables before work starts.
+        </div>
+        <div class="trust-item">
+          <strong>Lean Cloud Ops</strong>
+          Docker / VPS setups built to keep monthly bills low.
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-label">Services</div>
+      <h2>Focused engineering packages</h2>
+      <p class="section-desc">
+        No bloated agency retainers. Pick a clear fixed-scope sprint to get unstuck fast, or keep your app running smoothly every month.
+      </p>
+
+      <div class="grid-3">
+        <article class="card card-featured">
+          <div class="card-top">
+            <span class="tag">MOST POPULAR</span>
+            <span class="price">From $299</span>
+          </div>
+          <h3>AI MVP Fix &amp; Production Launch</h3>
+          <p>For founders who built an app with Cursor, Lovable, or Bolt and need it secured, debugged, and live.</p>
+          <ul class="checklist">
+            <li>Auth, API &amp; database permission audit (RLS)</li>
+            <li>Stripe / Lemon Squeezy webhook setup &amp; fixes</li>
+            <li>Docker / VPS / Vercel deploy + HTTPS &amp; env hygiene</li>
+            <li>Weekend turnaround with handoff notes</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">AUTOMATION</span>
+            <span class="price">From $499</span>
+          </div>
+          <h3>Self-Hosted n8n &amp; AI Workflows</h3>
+          <p>Cut recurring Zapier/Make costs and automate repetitive ops with reliable self-hosted workflows.</p>
+          <ul class="checklist">
+            <li>Production n8n + PostgreSQL + auto HTTPS</li>
+            <li>Automated daily backups &amp; error alerting</li>
+            <li>Custom code nodes &amp; external API bridges</li>
+            <li>Full ownership on your own server</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">RETAINER</span>
+            <span class="price">$149 / mo</span>
+          </div>
+          <h3>Monthly Ops &amp; Reliability</h3>
+          <p>Peace of mind after launch so you can focus on customers instead of server errors.</p>
+          <ul class="checklist">
+            <li>Uptime monitoring &amp; automated DB backups</li>
+            <li>Security patches &amp; dependency maintenance</li>
+            <li>Cloud cost optimization &amp; log checks</li>
+            <li>Async priority bug fixes &amp; small tweaks</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-label">How It Works</div>
+      <h2>Simple, async workflow</h2>
+      <p class="section-desc">Built for speed and clarity — zero unnecessary calls.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">01 / MESSAGE</div>
+          <h3>Send a quick DM on X</h3>
+          <p>Tell me what you're building, your stack, and what's currently broken or blocking launch.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">02 / SCOPE</div>
+          <h3>Clear fixed quote</h3>
+          <p>I review the issue and send back an exact deliverable list, timeline, and flat price.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">03 / SHIP</div>
+          <h3>Clean delivery</h3>
+          <p>I fix, test, and deploy to production with concise documentation so you stay in full control.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="split-box">
+        <div>
+          <div class="section-label">Also Building</div>
+          <h3>Micro-Tools &amp; Open-Source Templates</h3>
+          <p>
+            Beyond client engineering, I build small, focused web utilities, browser extensions, and self-hosted DevOps templates in public. Follow along on X to see what ships next.
+          </p>
+        </div>
+        <a href="https://x.com/Shanks51300836" target="_blank" rel="noopener" class="btn btn-secondary">
+          Follow Build Log on X →
+        </a>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2>Stuck on deployment, payments, or a messy prototype?</h2>
+      <p>
+        Send me a short message on X with your stack and goal. I reply fast in writing and will tell you honestly if I can help.
+      </p>
+      <a href="https://x.com/Shanks51300836" target="_blank" rel="noopener" class="btn btn-primary">
+        DM @Shanks51300836 on X
+      </a>
+    </section>
+
+    <footer>
+      <span>© 2026 Shanks · Stack-Agnostic Full-Stack &amp; DevOps</span>
+      <div class="footer-links">
+        <a href="https://x.com/Shanks51300836" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://github.com/reminisGloaming" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
